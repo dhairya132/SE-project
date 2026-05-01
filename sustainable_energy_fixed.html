@@ -1,0 +1,401 @@
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Sustainable Energy & Cloud Cost Dashboard</h2>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{font-family:var(--font-sans);padding:0 0 2rem}
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;padding:1.25rem 0 1rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.25rem;flex-wrap:wrap;gap:10px}
+.hdr-tag{font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px;letter-spacing:.04em}
+.hdr-title{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.nav{display:flex;gap:2px;background:var(--color-background-secondary);padding:3px;border-radius:8px;flex-wrap:wrap}
+.nb{padding:6px 13px;font-size:12px;font-weight:500;border:none;background:transparent;color:var(--color-text-secondary);border-radius:6px;cursor:pointer;white-space:nowrap}
+.nb.on{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+.pane{display:none}
+.pane.on{display:block}
+.krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.25rem}
+.k{background:var(--color-background-secondary);border-radius:8px;padding:14px 16px}
+.kl{font-size:11px;color:var(--color-text-tertiary);margin-bottom:5px}
+.kv{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.ks{font-size:11px;color:var(--color-text-secondary);margin-top:4px}
+.kgrn{color:#0F6E56}
+.kamb{color:#854F0B}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:12px}
+.ch{font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.br{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bl{font-size:12px;color:var(--color-text-secondary);width:160px;flex-shrink:0}
+.bt{flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px}
+.bv{font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:64px;text-align:right}
+.lgd{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.ld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.prov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:12px}
+.prov{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem}
+.prov.best{border:2px solid #185FA5}
+.prov-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;background:#E6F1FB;color:#0C447C;margin-bottom:8px;font-weight:500}
+.prov-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.prov-price{font-size:26px;font-weight:500;color:var(--color-text-primary);line-height:1.1}
+.prov-annual{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px}
+.prow{display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary);padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.prow:last-child{border-bottom:none}
+.prow span:last-child{color:var(--color-text-primary);font-weight:500}
+.slrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sllbl{font-size:12px;color:var(--color-text-secondary);width:150px;flex-shrink:0}
+.slval{font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:80px;text-align:right}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin-top:4px}
+.opt{background:var(--color-background-secondary);border-radius:8px;padding:12px 8px;text-align:center}
+.opt-pct{font-size:18px;font-weight:500;color:#0F6E56}
+.opt-nm{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.ask-btn{display:block;width:100%;padding:10px;font-size:13px;cursor:pointer;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);text-align:center;margin-top:1rem}
+.ask-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="w">
+
+<div class="hdr">
+  <div>
+    <div class="hdr-tag">4th Semester · Efficient Computing & Cloud Sustainability · April 2025</div>
+    <div class="hdr-title">Sustainable Energy Project</div>
+  </div>
+  <div class="nav">
+    <button class="nb on" onclick="go('costs',this)">Cloud costs</button>
+    <button class="nb" onclick="go('ai',this)">AI energy</button>
+    <button class="nb" onclick="go('compare',this)">Providers</button>
+    <button class="nb" onclick="go('calc',this)">Calculator</button>
+  </div>
+</div>
+
+<!-- PANE 1: Cloud Costs -->
+<div id="pane-costs" class="pane on">
+  <div class="krow">
+    <div class="k"><div class="kl">Monthly total</div><div class="kv">$388</div><div class="ks">AWS Mumbai</div></div>
+    <div class="k"><div class="kl">Annual total</div><div class="kv">$4,657</div><div class="ks">On-demand</div></div>
+    <div class="k"><div class="kl">Reserved 1yr</div><div class="kv kgrn">$3,260</div><div class="ks">−30% savings</div></div>
+    <div class="k"><div class="kl">Savings plan</div><div class="kv kgrn">$1,397</div><div class="ks">−70% savings</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch">Cost by category</div>
+      <div class="lgd">
+        <div class="li"><div class="ld" style="background:#378ADD"></div>Compute $173</div>
+        <div class="li"><div class="ld" style="background:#EF9F27"></div>Transfer $140</div>
+        <div class="li"><div class="ld" style="background:#1D9E75"></div>Storage $45</div>
+        <div class="li"><div class="ld" style="background:#888780"></div>Misc $30</div>
+      </div>
+      <div style="position:relative;width:100%;height:210px">
+        <canvas id="c1" role="img" aria-label="Doughnut chart showing AWS monthly cost split">Compute $173, Transfer $140, Storage $45, Misc $30.</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch">Component breakdown</div>
+      <div class="br"><div class="bl">CloudFront CDN</div><div class="bt"><div class="bf" style="width:100%;background:#378ADD"></div></div><div class="bv">$85.00</div></div>
+      <div class="br"><div class="bl">App servers ×2</div><div class="bt"><div class="bf" style="width:71%;background:#378ADD"></div></div><div class="bv">$60.74</div></div>
+      <div class="br"><div class="bl">Admin server</div><div class="bt"><div class="bf" style="width:71%;background:#85B7EB"></div></div><div class="bv">$60.74</div></div>
+      <div class="br"><div class="bl">RDS database</div><div class="bt"><div class="bf" style="width:62%;background:#5DCAA5"></div></div><div class="bv">$52.56</div></div>
+      <div class="br"><div class="bl">EC2 outbound</div><div class="bt"><div class="bf" style="width:51%;background:#EF9F27"></div></div><div class="bv">$43.20</div></div>
+      <div class="br"><div class="bl">S3 storage</div><div class="bt"><div class="bf" style="width:29%;background:#1D9E75"></div></div><div class="bv">$24.30</div></div>
+      <div class="br"><div class="bl">Misc services</div><div class="bt"><div class="bf" style="width:24%;background:#888780"></div></div><div class="bv">$21.46</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch">Annual cost — pricing model comparison</div>
+    <div class="lgd">
+      <div class="li"><div class="ld" style="background:#378ADD"></div>On-demand $4,657</div>
+      <div class="li"><div class="ld" style="background:#1D9E75"></div>Reserved 1yr $3,260</div>
+      <div class="li"><div class="ld" style="background:#085041"></div>Savings plan $1,397</div>
+    </div>
+    <div style="position:relative;width:100%;height:200px">
+      <canvas id="c2" role="img" aria-label="Bar chart comparing annual cost by pricing model">On-demand $4657, Reserved $3260, Savings plan $1397.</canvas>
+    </div>
+  </div>
+</div>
+
+<!-- PANE 2: AI Energy -->
+<div id="pane-ai" class="pane">
+  <div class="krow">
+    <div class="k"><div class="kl">GPT-3 training</div><div class="kv">1,287</div><div class="ks">MWh consumed</div></div>
+    <div class="k"><div class="kl">GPT-4 training</div><div class="kv kamb">50,000</div><div class="ks">MWh estimated</div></div>
+    <div class="k"><div class="kl">CO₂ — GPT-3</div><div class="kv">552t</div><div class="ks">tonnes CO₂</div></div>
+    <div class="k"><div class="kl">Daily ChatGPT</div><div class="kv">40t</div><div class="ks">CO₂/day (10M queries)</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch">Energy reduction by method</div>
+      <div class="br"><div class="bl">MoE architecture</div><div class="bt"><div class="bf" style="width:75%;background:#085041"></div></div><div class="bv">−75%</div></div>
+      <div class="br"><div class="bl">INT8 quantization</div><div class="bt"><div class="bf" style="width:50%;background:#1D9E75"></div></div><div class="bv">−50%</div></div>
+      <div class="br"><div class="bl">Knowledge distillation</div><div class="bt"><div class="bf" style="width:40%;background:#5DCAA5"></div></div><div class="bv">−40%</div></div>
+      <div class="br"><div class="bl">Response caching</div><div class="bt"><div class="bf" style="width:30%;background:#9FE1CB"></div></div><div class="bv">−30%</div></div>
+      <div class="br"><div class="bl">Renewable data centers</div><div class="bt"><div class="bf" style="width:100%;background:#0F6E56"></div></div><div class="bv">100% offset</div></div>
+    </div>
+    <div class="card">
+      <div class="ch">Optimization techniques</div>
+      <div class="opt-grid">
+        <div class="opt"><div class="opt-pct">−75%</div><div class="opt-nm">MoE (Mixtral)</div></div>
+        <div class="opt"><div class="opt-pct">−50%</div><div class="opt-nm">INT8 quant.</div></div>
+        <div class="opt"><div class="opt-pct">−40%</div><div class="opt-nm">Distillation</div></div>
+        <div class="opt"><div class="opt-pct">−30%</div><div class="opt-nm">Caching</div></div>
+        <div class="opt"><div class="opt-pct">20×</div><div class="opt-nm">Prompt compress</div></div>
+        <div class="opt"><div class="opt-pct">4×</div><div class="opt-nm">TPU v4 vs V100</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch">CO₂ footprint comparison</div>
+    <div class="lgd">
+      <div class="li"><div class="ld" style="background:#D85A30"></div>GPT-3 training (552t)</div>
+      <div class="li"><div class="ld" style="background:#EF9F27"></div>Daily ChatGPT 10M queries (40t)</div>
+      <div class="li"><div class="ld" style="background:#9FE1CB"></div>DALL-E 1M images (~1t)</div>
+    </div>
+    <div style="position:relative;width:100%;height:210px">
+      <canvas id="c3" role="img" aria-label="Bar chart comparing CO2 emissions of AI activities">GPT-3 training 552t, Daily ChatGPT 40t, DALL-E 1M images 1t.</canvas>
+    </div>
+  </div>
+</div>
+
+<!-- PANE 3: Provider Comparison -->
+<div id="pane-compare" class="pane">
+  <div class="prov-grid">
+    <div class="prov">
+      <div class="prov-name">AWS Mumbai</div>
+      <div class="prov-price">$355.54</div>
+      <div class="prov-annual">$4,267 / year</div>
+      <div class="prow"><span>App servers</span><span>$121.48</span></div>
+      <div class="prow"><span>Database</span><span>$52.56</span></div>
+      <div class="prow"><span>Storage</span><span>$11.50</span></div>
+      <div class="prow"><span>CDN</span><span>$85.00</span></div>
+      <div class="prow"><span>Transfer</span><span>$85.00</span></div>
+    </div>
+    <div class="prov">
+      <div class="prov-name">Azure Pune</div>
+      <div class="prov-price">$348.12</div>
+      <div class="prov-annual">$4,177 / year</div>
+      <div class="prow"><span>App servers</span><span>$115.20</span></div>
+      <div class="prow"><span>Database</span><span>$61.32</span></div>
+      <div class="prow"><span>Storage</span><span>$9.60</span></div>
+      <div class="prow"><span>CDN</span><span>$75.00</span></div>
+      <div class="prow"><span>Transfer</span><span>$87.00</span></div>
+    </div>
+    <div class="prov best">
+      <div class="prov-badge">Recommended for India</div>
+      <div class="prov-name">GCP Mumbai</div>
+      <div class="prov-price">$317.68</div>
+      <div class="prov-annual">$3,812 / year · saves $455/yr vs AWS</div>
+      <div class="prow"><span>App servers</span><span>$108.50</span></div>
+      <div class="prow"><span>Database</span><span>$49.18</span></div>
+      <div class="prow"><span>Storage</span><span>$10.00</span></div>
+      <div class="prow"><span>CDN</span><span>$70.00</span></div>
+      <div class="prow"><span>Transfer</span><span>$80.00</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch">Cost by component — all providers</div>
+    <div class="lgd">
+      <div class="li"><div class="ld" style="background:#FF9900"></div>AWS</div>
+      <div class="li"><div class="ld" style="background:#0089D6"></div>Azure</div>
+      <div class="li"><div class="ld" style="background:#34A853"></div>GCP</div>
+    </div>
+    <div style="position:relative;width:100%;height:250px">
+      <canvas id="c4" role="img" aria-label="Grouped bar chart comparing AWS, Azure, GCP costs per component">Component cost comparison across three cloud providers.</canvas>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch">Network latency — India region</div>
+      <div class="br"><div class="bl">GCP Mumbai</div><div class="bt"><div class="bf" style="width:55%;background:#34A853"></div></div><div class="bv">~11 ms</div></div>
+      <div class="br"><div class="bl">AWS Mumbai</div><div class="bt"><div class="bf" style="width:60%;background:#FF9900"></div></div><div class="bv">~12 ms</div></div>
+      <div class="br"><div class="bl">Azure Pune</div><div class="bt"><div class="bf" style="width:70%;background:#0089D6"></div></div><div class="bv">~14 ms</div></div>
+    </div>
+    <div class="card">
+      <div class="ch">Max SSD IOPS</div>
+      <div class="br"><div class="bl">AWS io2</div><div class="bt"><div class="bf" style="width:100%;background:#FF9900"></div></div><div class="bv">256K</div></div>
+      <div class="br"><div class="bl">Azure Ultra</div><div class="bt"><div class="bf" style="width:63%;background:#0089D6"></div></div><div class="bv">160K</div></div>
+      <div class="br"><div class="bl">GCP pd-extreme</div><div class="bt"><div class="bf" style="width:47%;background:#34A853"></div></div><div class="bv">120K</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PANE 4: Calculator -->
+<div id="pane-calc" class="pane">
+  <div class="card">
+    <div class="ch">Workload parameters — AWS Mumbai rates</div>
+    <div class="slrow">
+      <div class="sllbl">App servers</div>
+      <input type="range" min="1" max="10" value="2" step="1" id="sl-srv" style="flex:1" oninput="runCalc()">
+      <div class="slval" id="out-srv">2 servers</div>
+    </div>
+    <div class="slrow">
+      <div class="sllbl">S3 storage (GB)</div>
+      <input type="range" min="100" max="5000" value="500" step="100" id="sl-st" style="flex:1" oninput="runCalc()">
+      <div class="slval" id="out-st">500 GB</div>
+    </div>
+    <div class="slrow">
+      <div class="sllbl">Data transfer (GB)</div>
+      <input type="range" min="100" max="5000" value="1500" step="100" id="sl-tr" style="flex:1" oninput="runCalc()">
+      <div class="slval" id="out-tr">1,500 GB</div>
+    </div>
+    <div class="slrow">
+      <div class="sllbl">Reserved discount</div>
+      <input type="range" min="0" max="72" value="0" step="1" id="sl-dc" style="flex:1" oninput="runCalc()">
+      <div class="slval" id="out-dc">0%</div>
+    </div>
+  </div>
+
+  <div class="krow">
+    <div class="k"><div class="kl">Compute</div><div class="kv" id="ck-comp">$174</div><div class="ks">/month</div></div>
+    <div class="k"><div class="kl">Storage</div><div class="kv" id="ck-stor">$32</div><div class="ks">/month</div></div>
+    <div class="k"><div class="kl">Transfer</div><div class="kv" id="ck-tran">$139</div><div class="ks">/month</div></div>
+    <div class="k"><div class="kl">Monthly total</div><div class="kv kgrn" id="ck-tot">$375</div><div class="ks">after discount</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">Monthly vs annual projection</div>
+    <div style="position:relative;width:100%;height:210px">
+      <canvas id="c5" role="img" aria-label="Bar chart showing estimated monthly and annual cost">Estimated monthly and annual cost projection.</canvas>
+    </div>
+  </div>
+
+  <button class="ask-btn" onclick="sendPrompt('Based on my AWS cost estimate, what are the best ways to optimize cloud spending for an e-commerce platform in India?')">Ask Claude for cost optimization tips ↗</button>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var charts = {};
+
+function go(id, btn) {
+  document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.nb').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('pane-' + id).classList.add('on');
+  btn.classList.add('on');
+  if (id === 'calc' && !charts.c5) buildCalcChart();
+}
+
+var baseOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false } }
+};
+
+charts.c1 = new Chart(document.getElementById('c1'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Compute','Transfer','Storage','Misc'],
+    datasets: [{
+      data: [173, 140, 45, 30],
+      backgroundColor: ['#378ADD','#EF9F27','#1D9E75','#888780'],
+      borderWidth: 0
+    }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
+});
+
+charts.c2 = new Chart(document.getElementById('c2'), {
+  type: 'bar',
+  data: {
+    labels: ['On-demand', 'Reserved 1yr', 'Savings plan'],
+    datasets: [{
+      data: [4657, 3260, 1397],
+      backgroundColor: ['#378ADD','#1D9E75','#085041']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { ticks: { callback: function(v){ return '$' + v.toLocaleString(); } } } }
+  }
+});
+
+charts.c3 = new Chart(document.getElementById('c3'), {
+  type: 'bar',
+  data: {
+    labels: ['GPT-3 training', 'Daily ChatGPT (10M)', 'DALL-E (1M imgs)'],
+    datasets: [{
+      data: [552, 40, 1],
+      backgroundColor: ['#D85A30','#EF9F27','#9FE1CB']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { ticks: { callback: function(v){ return v + 't'; } } } }
+  }
+});
+
+charts.c4 = new Chart(document.getElementById('c4'), {
+  type: 'bar',
+  data: {
+    labels: ['Servers','Database','Storage','CDN','Transfer'],
+    datasets: [
+      { label: 'AWS',   data: [121.48, 52.56, 11.50, 85, 85], backgroundColor: '#FF9900' },
+      { label: 'Azure', data: [115.20, 61.32,  9.60, 75, 87], backgroundColor: '#0089D6' },
+      { label: 'GCP',   data: [108.50, 49.18, 10.00, 70, 80], backgroundColor: '#34A853' }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { ticks: { callback: function(v){ return '$' + v; } } } }
+  }
+});
+
+function buildCalcChart() {
+  var tot = parseInt(document.getElementById('ck-tot').textContent.replace(/[^0-9]/g,'')) || 375;
+  charts.c5 = new Chart(document.getElementById('c5'), {
+    type: 'bar',
+    data: {
+      labels: ['Monthly', 'Annual'],
+      datasets: [{
+        data: [tot, tot * 12],
+        backgroundColor: ['#378ADD','#185FA5']
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { ticks: { callback: function(v){ return '$' + v.toLocaleString(); } } } }
+    }
+  });
+}
+
+function runCalc() {
+  var srv = parseInt(document.getElementById('sl-srv').value);
+  var st  = parseInt(document.getElementById('sl-st').value);
+  var tr  = parseInt(document.getElementById('sl-tr').value);
+  var dc  = parseInt(document.getElementById('sl-dc').value);
+
+  document.getElementById('out-srv').textContent = srv + (srv === 1 ? ' server' : ' servers');
+  document.getElementById('out-st').textContent  = st.toLocaleString() + ' GB';
+  document.getElementById('out-tr').textContent  = tr.toLocaleString() + ' GB';
+  document.getElementById('out-dc').textContent  = dc + '%';
+
+  var comp = Math.round(60.74 * srv + 52.56);
+  var stor = Math.round(st * 0.023 + 9.00);
+  var tran = Math.round(tr * 0.086 + 10);
+  var sub  = comp + stor + tran + 30;
+  var tot  = Math.round(sub * (1 - dc / 100));
+
+  document.getElementById('ck-comp').textContent = '$' + comp.toLocaleString();
+  document.getElementById('ck-stor').textContent = '$' + stor.toLocaleString();
+  document.getElementById('ck-tran').textContent = '$' + tran.toLocaleString();
+  document.getElementById('ck-tot').textContent  = '$' + tot.toLocaleString();
+
+  if (charts.c5) {
+    charts.c5.data.datasets[0].data = [tot, tot * 12];
+    charts.c5.update();
+  }
+}
+
+runCalc();
+</script>
